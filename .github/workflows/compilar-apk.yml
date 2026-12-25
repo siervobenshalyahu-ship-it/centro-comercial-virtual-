@@ -1,0 +1,100 @@
+name: Compilar APK (Godot 4.3)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    env:
+      CHAMOS_RELEASE_TOKEN: ${{ secrets.CHAMOS_RELEASE_TOKEN }}
+    container:
+      image: barichello/godot-ci:4.3
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Preparar Godot y Android
+        run: |
+          mkdir -p ~/.local/share/godot/export_templates ~/.config/godot build
+          if [ -d /root/.local/share/godot/export_templates/4.3.stable ] && [ "$HOME" != "/root" ]; then cp -r /root/.local/share/godot/export_templates/4.3.stable ~/.local/share/godot/export_templates/; fi
+          ls ~/.local/share/godot/export_templates/ || true
+          ls ~/.config/godot/ || true
+          cat ~/.config/godot/editor_settings-4*.tres 2>/dev/null | head -20 || true
+          echo "ANDROID_HOME=$ANDROID_HOME ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT"
+          ls /usr/lib/android-sdk 2>/dev/null | head || true
+          ls /usr/lib/jvm 2>/dev/null || true
+
+      - name: Llave de depuración y rutas
+        run: |
+          keytool -keyalg RSA -genkeypair -alias androiddebugkey -keypass android -keystore debug.keystore -storepass android -dname "CN=Android Debug,O=Android,C=US" -validity 9999 -deststoretype pkcs12
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/lib/android-sdk}}"
+          JDK="$(dirname $(dirname $(readlink -f $(which java))))"
+          cat > ~/.config/godot/editor_settings-4.3.tres <<EOT
+          [gd_resource type="EditorSettings" format=3]
+
+          [resource]
+          export/android/java_sdk_path = "$JDK"
+          export/android/android_sdk_path = "$SDK"
+          EOT
+          sed -i 's/^          //' ~/.config/godot/editor_settings-4.3.tres
+          cat ~/.config/godot/editor_settings-4.3.tres
+
+      - name: Importar el proyecto
+        run: |
+          godot --headless --verbose --import || true
+
+      - name: Revisar sintaxis de los scripts
+        run: |
+          for f in scripts/*.gd; do
+            godot --headless --check-only --script res://$f 2>&1 | grep -i "error" | sed "s|^|CHECK $f: |" | head -5
+          done || true
+
+      - name: Firma oficial de Chamos (la misma de todas las apps)
+        env:
+          CHAMOS_KEYSTORE_B64: ${{ secrets.CHAMOS_KEYSTORE_B64 }}
+          CHAMOS_KEY_ALIAS: ${{ secrets.CHAMOS_KEY_ALIAS }}
+          CHAMOS_KEY_PASSWORD: ${{ secrets.CHAMOS_KEY_PASSWORD }}
+          CHAMOS_STORE_PASSWORD: ${{ secrets.CHAMOS_STORE_PASSWORD }}
+        run: |
+          if [ -z "$CHAMOS_KEYSTORE_B64" ] || [ -z "$CHAMOS_KEY_ALIAS" ] || [ -z "$CHAMOS_KEY_PASSWORD" ] || [ -z "$CHAMOS_STORE_PASSWORD" ]; then
+            echo "::error::Faltan los secretos CHAMOS_KEYSTORE_B64, CHAMOS_KEY_ALIAS, CHAMOS_KEY_PASSWORD y CHAMOS_STORE_PASSWORD en este repositorio (son los mismos de la app Chamos)."
+            exit 1
+          fi
+          printf '%s' "$CHAMOS_KEYSTORE_B64" | base64 -d > "$GITHUB_WORKSPACE/chamos.keystore"
+
+      - name: Exportar el APK
+        env:
+          GODOT_ANDROID_KEYSTORE_DEBUG_PATH: ${{ github.workspace }}/debug.keystore
+          GODOT_ANDROID_KEYSTORE_DEBUG_USER: androiddebugkey
+          GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD: android
+          GODOT_ANDROID_KEYSTORE_RELEASE_PATH: ${{ github.workspace }}/chamos.keystore
+          GODOT_ANDROID_KEYSTORE_RELEASE_USER: ${{ secrets.CHAMOS_KEY_ALIAS }}
+          GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD: ${{ secrets.CHAMOS_STORE_PASSWORD }}
+        run: |
+          godot --headless --verbose --export-release "Android" build/centro-comercial.apk
+          ls -la build
+
+      - name: Subir el APK a la página de Chamos (descarga pública)
+        if: env.CHAMOS_RELEASE_TOKEN != ''
+        uses: softprops/action-gh-release@v2
+        with:
+          repository: siervobenshalyahu-ship-it/Chamos
+          token: ${{ secrets.CHAMOS_RELEASE_TOKEN }}
+          tag_name: centro-ultimo
+          name: Centro Comercial Chamos (última versión)
+          body: APK del centro comercial virtual. build ${{ github.run_number }}
+          prerelease: true
+          files: build/centro-comercial.apk
+
+      - name: Publicar el APK en una descarga fija
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-ultimo
+          name: APK más reciente
+          prerelease: true
+          files: build/centro-comercial.apk
