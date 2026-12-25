@@ -1,0 +1,28 @@
+newmtl Mat_1
+Kd 0.55 0.75 0.9
+d 0.35
+
+newmtl Mat_2
+map_Kd Cuerpo.png
+
+newmtl Mat_3
+map_Kd Cuerpo.png
+
+newmtl Mat_4
+map_Kd Cuerpo.png
+
+newmtl Mat_5
+map_Kd Fachada.jpg
+
+newmtl Mat_6
+map_Kd Piso.jpg
+
+newmtl Mat_7
+map_Kd Escalera.jpg
+
+newmtl Mat_8
+map_Kd Cuerpo.png
+
+newmtl Mat_Adoquin
+map_Kd Adoquin.jpg
+
