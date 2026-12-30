@@ -1,309 +1,347 @@
 {
- "centro": {
-  "nombre": "CENTRO COMERCIAL CHAMOS",
-  "bienvenida": "Bienvenido. Camina por el pasillo y entra a cualquier local. Los pagos son de prueba: no se cobra nada."
- },
- "alquiler_contacto": "Escríbenos desde la página de Chamos para alquilar este local.",
- "locales": [
-  {
-   "id": "super",
-   "nombre": "SUPERMERCADO CHAMOS",
-   "tipo": "super",
-   "lado": "izq",
-   "puesto": 0,
-   "color": "#d62828",
-   "dueno": "Chamos",
-   "productos": [
+  "centro": {
+    "nombre": "CENTRO COMERCIAL CHAMOS",
+    "bienvenida": "Bienvenido. Camina por el pasillo y entra a cualquier local. Los pagos son de prueba: no se cobra nada."
+  },
+  "alquiler_contacto": "Escríbenos desde la página de Chamos para alquilar este local.",
+  "locales": [
     {
-     "id": "harina",
-     "nombre": "Harina PAN 1 kg",
-     "precio": 1.3,
-     "color": "#f2c230"
+      "id": "super",
+      "nombre": "SUPERMERCADO CHAMOS",
+      "tipo": "super",
+      "lado": "izq",
+      "puesto": 0,
+      "color": "#d62828",
+      "dueno": "Chamos",
+      "productos": [
+        {
+          "id": "harina",
+          "nombre": "Harina PAN 1 kg",
+          "precio": 1.3,
+          "color": "#f2c230"
+        },
+        {
+          "id": "arroz",
+          "nombre": "Arroz 1 kg",
+          "precio": 1.1,
+          "color": "#f4f1e8"
+        },
+        {
+          "id": "pasta",
+          "nombre": "Pasta 500 g",
+          "precio": 0.95,
+          "color": "#e8a317"
+        },
+        {
+          "id": "cafe",
+          "nombre": "Café 250 g",
+          "precio": 2.8,
+          "color": "#6b3e1f"
+        },
+        {
+          "id": "aceite",
+          "nombre": "Aceite 1 L",
+          "precio": 3.2,
+          "color": "#e6c200"
+        },
+        {
+          "id": "leche",
+          "nombre": "Leche 1 L",
+          "precio": 1.6,
+          "color": "#ffffff"
+        },
+        {
+          "id": "queso",
+          "nombre": "Queso blanco 500 g",
+          "precio": 3.5,
+          "color": "#fff3c4"
+        },
+        {
+          "id": "platano",
+          "nombre": "Plátanos (1 kg)",
+          "precio": 1.2,
+          "color": "#f2d024"
+        },
+        {
+          "id": "caraotas",
+          "nombre": "Caraotas 500 g",
+          "precio": 1.4,
+          "color": "#2b1d1a"
+        },
+        {
+          "id": "maltin",
+          "nombre": "Maltín 355 ml",
+          "precio": 0.85,
+          "color": "#3a2412"
+        },
+        {
+          "id": "jugo",
+          "nombre": "Jugo de naranja 1 L",
+          "precio": 1.9,
+          "color": "#f28c1d"
+        },
+        {
+          "id": "papel",
+          "nombre": "Papel higiénico x4",
+          "precio": 2.4,
+          "color": "#d9e4f5"
+        }
+      ]
     },
     {
-     "id": "arroz",
-     "nombre": "Arroz 1 kg",
-     "precio": 1.1,
-     "color": "#f4f1e8"
+      "id": "cine",
+      "nombre": "CINE CHAMOS",
+      "tipo": "cine",
+      "lado": "izq",
+      "puesto": 1,
+      "color": "#5b2a86",
+      "dueno": "Chamos",
+      "cartelera": [
+        {
+          "titulo": "Cine de antaño: Clásicos",
+          "detalle": "Películas de dominio público. Próximamente en sala."
+        },
+        {
+          "titulo": "Comiquitas de los 80",
+          "detalle": "Matiné familiar. Próximamente."
+        },
+        {
+          "titulo": "Noche de cine venezolano",
+          "detalle": "Cortos y cine nacional. Próximamente."
+        },
+        {
+          "titulo": "Estreno con amigos",
+          "detalle": "Verás la película con tus amigos en la misma sala. Próximamente."
+        }
+      ]
     },
     {
-     "id": "pasta",
-     "nombre": "Pasta 500 g",
-     "precio": 0.95,
-     "color": "#e8a317"
+      "id": "arcade",
+      "nombre": "ARCADE CHAMOS",
+      "tipo": "arcade",
+      "lado": "izq",
+      "puesto": 2,
+      "color": "#0aa5c8",
+      "dueno": "Chamos",
+      "juegos": [
+        {
+          "id": "atrapa",
+          "nombre": "Atrapa las arepas",
+          "color": "#f2c230"
+        },
+        {
+          "id": "topos",
+          "nombre": "Golpea el cuatro",
+          "color": "#d62828"
+        },
+        {
+          "id": "atrapa",
+          "nombre": "Atrapa las arepas II",
+          "color": "#2a9d8f"
+        },
+        {
+          "id": "topos",
+          "nombre": "Golpea el cuatro II",
+          "color": "#1d3f9e"
+        }
+      ]
     },
     {
-     "id": "cafe",
-     "nombre": "Café 250 g",
-     "precio": 2.8,
-     "color": "#6b3e1f"
+      "id": "dulceria",
+      "nombre": "DULCERÍA CRIOLLA",
+      "tipo": "tienda",
+      "lado": "izq",
+      "puesto": 3,
+      "color": "#d6336c",
+      "dueno": "Dulces de la Abuela",
+      "productos": [
+        {
+          "id": "quesillo",
+          "nombre": "Quesillo",
+          "precio": 4.0,
+          "color": "#f4d58d"
+        },
+        {
+          "id": "bienmesabe",
+          "nombre": "Bienmesabe",
+          "precio": 5.0,
+          "color": "#e9c46a"
+        },
+        {
+          "id": "cocada",
+          "nombre": "Cocada",
+          "precio": 2.5,
+          "color": "#f1faee"
+        },
+        {
+          "id": "papelon",
+          "nombre": "Papelón con limón (jarra)",
+          "precio": 3.5,
+          "color": "#8d5524"
+        },
+        {
+          "id": "tres_leches",
+          "nombre": "Torta tres leches",
+          "precio": 9.0,
+          "color": "#fff1c1"
+        },
+        {
+          "id": "golfeados",
+          "nombre": "Golfeados (3)",
+          "precio": 4.5,
+          "color": "#c9792b"
+        }
+      ]
     },
     {
-     "id": "aceite",
-     "nombre": "Aceite 1 L",
-     "precio": 3.2,
-     "color": "#e6c200"
+      "id": "artesanias",
+      "nombre": "ARTESANÍAS CRIOLLAS",
+      "tipo": "tienda",
+      "lado": "der",
+      "puesto": 0,
+      "color": "#e07a1f",
+      "dueno": "Doña Carmen",
+      "productos": [
+        {
+          "id": "hamaca",
+          "nombre": "Hamaca tejida",
+          "precio": 28.0,
+          "color": "#e9c46a"
+        },
+        {
+          "id": "cuatro",
+          "nombre": "Cuatro venezolano",
+          "precio": 75.0,
+          "color": "#8d5524"
+        },
+        {
+          "id": "maraca",
+          "nombre": "Par de maracas",
+          "precio": 12.0,
+          "color": "#c1121f"
+        },
+        {
+          "id": "tricolor",
+          "nombre": "Gorra tricolor",
+          "precio": 9.0,
+          "color": "#1d3f9e"
+        },
+        {
+          "id": "cesta",
+          "nombre": "Cesta de palma",
+          "precio": 14.0,
+          "color": "#c8a165"
+        },
+        {
+          "id": "sombrero",
+          "nombre": "Sombrero llanero",
+          "precio": 22.0,
+          "color": "#d9b36c"
+        }
+      ]
     },
     {
-     "id": "leche",
-     "nombre": "Leche 1 L",
-     "precio": 1.6,
-     "color": "#ffffff"
+      "id": "moda",
+      "nombre": "MODA CHAMOS",
+      "tipo": "tienda",
+      "lado": "der",
+      "puesto": 1,
+      "color": "#2a9d8f",
+      "dueno": "Chamos Moda",
+      "productos": [
+        {
+          "id": "franela",
+          "nombre": "Franela Chamos",
+          "precio": 11.0,
+          "color": "#d62828"
+        },
+        {
+          "id": "jean",
+          "nombre": "Jean clásico",
+          "precio": 24.0,
+          "color": "#26426b"
+        },
+        {
+          "id": "chaqueta",
+          "nombre": "Chaqueta ligera",
+          "precio": 35.0,
+          "color": "#2b2d42"
+        },
+        {
+          "id": "zapatos",
+          "nombre": "Zapatos casuales",
+          "precio": 32.0,
+          "color": "#5a3825"
+        },
+        {
+          "id": "gorra",
+          "nombre": "Gorra deportiva",
+          "precio": 10.0,
+          "color": "#f2c230"
+        },
+        {
+          "id": "morral",
+          "nombre": "Morral tricolor",
+          "precio": 18.0,
+          "color": "#1d3f9e"
+        }
+      ]
     },
     {
-     "id": "queso",
-     "nombre": "Queso blanco 500 g",
-     "precio": 3.5,
-     "color": "#fff3c4"
+      "id": "tecno",
+      "nombre": "TECNO CHAMOS",
+      "tipo": "tienda",
+      "lado": "der",
+      "puesto": 2,
+      "color": "#264de4",
+      "dueno": "Tecno Chamos",
+      "productos": [
+        {
+          "id": "audifonos",
+          "nombre": "Audífonos inalámbricos",
+          "precio": 19.0,
+          "color": "#222222"
+        },
+        {
+          "id": "cargador",
+          "nombre": "Cargador rápido",
+          "precio": 12.0,
+          "color": "#f1f1f1"
+        },
+        {
+          "id": "cable",
+          "nombre": "Cable USB-C",
+          "precio": 4.5,
+          "color": "#111111"
+        },
+        {
+          "id": "parlante",
+          "nombre": "Parlante portátil",
+          "precio": 26.0,
+          "color": "#3a3a8c"
+        },
+        {
+          "id": "funda",
+          "nombre": "Funda para celular",
+          "precio": 6.0,
+          "color": "#d62828"
+        },
+        {
+          "id": "bateria",
+          "nombre": "Batería externa",
+          "precio": 21.0,
+          "color": "#2a9d8f"
+        }
+      ]
     },
     {
-     "id": "platano",
-     "nombre": "Plátanos (1 kg)",
-     "precio": 1.2,
-     "color": "#f2d024"
-    },
-    {
-     "id": "caraotas",
-     "nombre": "Caraotas 500 g",
-     "precio": 1.4,
-     "color": "#2b1d1a"
-    },
-    {
-     "id": "maltin",
-     "nombre": "Maltín 355 ml",
-     "precio": 0.85,
-     "color": "#3a2412"
-    },
-    {
-     "id": "jugo",
-     "nombre": "Jugo de naranja 1 L",
-     "precio": 1.9,
-     "color": "#f28c1d"
-    },
-    {
-     "id": "papel",
-     "nombre": "Papel higiénico x4",
-     "precio": 2.4,
-     "color": "#d9e4f5"
+      "id": "libre2",
+      "nombre": "SE ALQUILA",
+      "tipo": "libre",
+      "lado": "der",
+      "puesto": 3,
+      "color": "#444b58",
+      "dueno": ""
     }
-   ]
-  },
-  {
-   "id": "cine",
-   "nombre": "CINE CHAMOS",
-   "tipo": "cine",
-   "lado": "izq",
-   "puesto": 1,
-   "color": "#5b2a86",
-   "dueno": "Chamos",
-   "cartelera": [
-    {
-     "titulo": "Cine de antaño: Clásicos",
-     "detalle": "Películas de dominio público. Próximamente en sala."
-    },
-    {
-     "titulo": "Comiquitas de los 80",
-     "detalle": "Matiné familiar. Próximamente."
-    },
-    {
-     "titulo": "Noche de cine venezolano",
-     "detalle": "Cortos y cine nacional. Próximamente."
-    },
-    {
-     "titulo": "Estreno con amigos",
-     "detalle": "Verás la película con tus amigos en la misma sala. Próximamente."
-    }
-   ]
-  },
-  {
-   "id": "arcade",
-   "nombre": "ARCADE CHAMOS",
-   "tipo": "arcade",
-   "lado": "izq",
-   "puesto": 2,
-   "color": "#0aa5c8",
-   "dueno": "Chamos",
-   "juegos": [
-    {
-     "id": "atrapa",
-     "nombre": "Atrapa las arepas",
-     "color": "#f2c230"
-    },
-    {
-     "id": "topos",
-     "nombre": "Golpea el cuatro",
-     "color": "#d62828"
-    },
-    {
-     "id": "atrapa",
-     "nombre": "Atrapa las arepas II",
-     "color": "#2a9d8f"
-    },
-    {
-     "id": "topos",
-     "nombre": "Golpea el cuatro II",
-     "color": "#1d3f9e"
-    }
-   ]
-  },
-  {
-   "id": "libre1",
-   "nombre": "SE ALQUILA",
-   "tipo": "libre",
-   "lado": "izq",
-   "puesto": 3,
-   "color": "#444b58",
-   "dueno": ""
-  },
-  {
-   "id": "artesanias",
-   "nombre": "ARTESANÍAS CRIOLLAS",
-   "tipo": "tienda",
-   "lado": "der",
-   "puesto": 0,
-   "color": "#e07a1f",
-   "dueno": "Doña Carmen",
-   "productos": [
-    {
-     "id": "hamaca",
-     "nombre": "Hamaca tejida",
-     "precio": 28.0,
-     "color": "#e9c46a"
-    },
-    {
-     "id": "cuatro",
-     "nombre": "Cuatro venezolano",
-     "precio": 75.0,
-     "color": "#8d5524"
-    },
-    {
-     "id": "maraca",
-     "nombre": "Par de maracas",
-     "precio": 12.0,
-     "color": "#c1121f"
-    },
-    {
-     "id": "tricolor",
-     "nombre": "Gorra tricolor",
-     "precio": 9.0,
-     "color": "#1d3f9e"
-    },
-    {
-     "id": "cesta",
-     "nombre": "Cesta de palma",
-     "precio": 14.0,
-     "color": "#c8a165"
-    },
-    {
-     "id": "sombrero",
-     "nombre": "Sombrero llanero",
-     "precio": 22.0,
-     "color": "#d9b36c"
-    }
-   ]
-  },
-  {
-   "id": "moda",
-   "nombre": "MODA CHAMOS",
-   "tipo": "tienda",
-   "lado": "der",
-   "puesto": 1,
-   "color": "#2a9d8f",
-   "dueno": "Chamos Moda",
-   "productos": [
-    {
-     "id": "franela",
-     "nombre": "Franela Chamos",
-     "precio": 11.0,
-     "color": "#d62828"
-    },
-    {
-     "id": "jean",
-     "nombre": "Jean clásico",
-     "precio": 24.0,
-     "color": "#26426b"
-    },
-    {
-     "id": "chaqueta",
-     "nombre": "Chaqueta ligera",
-     "precio": 35.0,
-     "color": "#2b2d42"
-    },
-    {
-     "id": "zapatos",
-     "nombre": "Zapatos casuales",
-     "precio": 32.0,
-     "color": "#5a3825"
-    },
-    {
-     "id": "gorra",
-     "nombre": "Gorra deportiva",
-     "precio": 10.0,
-     "color": "#f2c230"
-    },
-    {
-     "id": "morral",
-     "nombre": "Morral tricolor",
-     "precio": 18.0,
-     "color": "#1d3f9e"
-    }
-   ]
-  },
-  {
-   "id": "tecno",
-   "nombre": "TECNO CHAMOS",
-   "tipo": "tienda",
-   "lado": "der",
-   "puesto": 2,
-   "color": "#264de4",
-   "dueno": "Tecno Chamos",
-   "productos": [
-    {
-     "id": "audifonos",
-     "nombre": "Audífonos inalámbricos",
-     "precio": 19.0,
-     "color": "#222222"
-    },
-    {
-     "id": "cargador",
-     "nombre": "Cargador rápido",
-     "precio": 12.0,
-     "color": "#f1f1f1"
-    },
-    {
-     "id": "cable",
-     "nombre": "Cable USB-C",
-     "precio": 4.5,
-     "color": "#111111"
-    },
-    {
-     "id": "parlante",
-     "nombre": "Parlante portátil",
-     "precio": 26.0,
-     "color": "#3a3a8c"
-    },
-    {
-     "id": "funda",
-     "nombre": "Funda para celular",
-     "precio": 6.0,
-     "color": "#d62828"
-    },
-    {
-     "id": "bateria",
-     "nombre": "Batería externa",
-     "precio": 21.0,
-     "color": "#2a9d8f"
-    }
-   ]
-  },
-  {
-   "id": "libre2",
-   "nombre": "SE ALQUILA",
-   "tipo": "libre",
-   "lado": "der",
-   "puesto": 3,
-   "color": "#444b58",
-   "dueno": ""
-  }
- ]
+  ]
 }
