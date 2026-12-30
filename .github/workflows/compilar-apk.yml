@@ -2,6 +2,10 @@ name: Compilar APK (Godot 4.3)
 
 on:
   workflow_dispatch:
+    inputs:
+      prueba:
+        description: 'true = APK de PRUEBA con llave provisional (NO oficial, solo para probar; no se publica en la página)'
+        default: 'false'
   push:
     branches: [main]
 
@@ -55,6 +59,7 @@ jobs:
           done || true
 
       - name: Firma oficial de Chamos (la misma de todas las apps)
+        if: ${{ inputs.prueba != 'true' }}
         env:
           CHAMOS_KEYSTORE_B64: ${{ secrets.CHAMOS_KEYSTORE_B64 }}
           CHAMOS_KEY_ALIAS: ${{ secrets.CHAMOS_KEY_ALIAS }}
@@ -76,11 +81,25 @@ jobs:
           GODOT_ANDROID_KEYSTORE_RELEASE_USER: ${{ secrets.CHAMOS_KEY_ALIAS }}
           GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD: ${{ secrets.CHAMOS_STORE_PASSWORD }}
         run: |
-          godot --headless --verbose --export-release "Android" build/centro-comercial.apk
+          if [ "${{ inputs.prueba }}" = "true" ]; then
+            godot --headless --verbose --export-debug "Android" build/centro-comercial-prueba.apk
+          else
+            godot --headless --verbose --export-release "Android" build/centro-comercial.apk
+          fi
           ls -la build
 
+      - name: Publicar APK de PRUEBA (llave provisional, NO oficial)
+        if: ${{ inputs.prueba == 'true' }}
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-prueba
+          name: APK de PRUEBA (no oficial, llave provisional)
+          body: Solo para probar. No tiene la firma oficial de Chamos y no esta en la pagina. build ${{ github.run_number }}
+          prerelease: true
+          files: build/centro-comercial-prueba.apk
+
       - name: Subir el APK a la página de Chamos (descarga pública)
-        if: env.CHAMOS_RELEASE_TOKEN != ''
+        if: ${{ inputs.prueba != 'true' && env.CHAMOS_RELEASE_TOKEN != '' }}
         uses: softprops/action-gh-release@v2
         with:
           repository: siervobenshalyahu-ship-it/Chamos
@@ -92,6 +111,7 @@ jobs:
           files: build/centro-comercial.apk
 
       - name: Publicar el APK en una descarga fija
+        if: ${{ inputs.prueba != 'true' }}
         uses: softprops/action-gh-release@v2
         with:
           tag_name: apk-ultimo
