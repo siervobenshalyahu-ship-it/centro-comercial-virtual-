@@ -82,6 +82,7 @@ jobs:
           GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD: ${{ secrets.CHAMOS_STORE_PASSWORD }}
         run: |
           if [ "${{ inputs.prueba }}" = "true" ]; then
+            unset GODOT_ANDROID_KEYSTORE_RELEASE_PATH GODOT_ANDROID_KEYSTORE_RELEASE_USER GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD
             godot --headless --verbose --export-debug "Android" build/centro-comercial-prueba.apk
           else
             godot --headless --verbose --export-release "Android" build/centro-comercial.apk
